@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>JSON 데이터 3개 뷰어</title>
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .box { border: 1px solid #ddd; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+    pre { background: #f4f4f4; padding: 10px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3>데이터 1</h3>
+    <pre id="out1">불러오는 중...</pre>
+  </div>
+  <div class="box">
+    <h3>데이터 2</h3>
+    <pre id="out2">불러오는 중...</pre>
+  </div>
+  <div class="box">
+    <h3>데이터 3</h3>
+    <pre id="out3">불러오는 중...</pre>
+  </div>
+
+  <script>
+    // 실제 업로드한 JSON 파일명으로 수정하세요
+    const files = ['./places.json', './regions.json', './sources.json'];
+
+    Promise.all(
+      files.map((url) =>
+        fetch(url).then((res) => {
+          if (!res.ok) throw new Error(`${url} 로드 실패`);
+          return res.json();
+        })
+      )
+    )
+      .then(([data1, data2, data3]) => {
+        document.getElementById('out1').textContent = JSON.stringify(data1, null, 2);
+        document.getElementById('out2').textContent = JSON.stringify(data2, null, 2);
+        document.getElementById('out3').textContent = JSON.stringify(data3, null, 2);
+      })
+      .catch((err) => {
+        alert(err.message);
+      });
+  </script>
+</body>
+</html>
